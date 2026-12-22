@@ -9,39 +9,32 @@
     html, body { width: 100%; height: 100%; overflow: hidden; background: #87cefa; font-family: system-ui, -apple-system, sans-serif; touch-action: none; }
     canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
 
-    /* Top HUD Wrapper (prevents overlap in portrait & landscape) */
     #top-ui {
       position: fixed; top: 10px; left: 10px; right: 10px;
       display: flex; flex-direction: column; align-items: center; gap: 8px;
       pointer-events: none; z-index: 10;
     }
-    #hud {
-      width: 100%; display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 8px; flex-wrap: wrap;
-    }
+    #hud { width: 100%; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
     .hud-group { display: flex; gap: 6px; flex-wrap: wrap; }
     .pill {
       background: rgba(15, 23, 42, 0.74); color: #f8fafc;
       backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
       border: 1px solid rgba(255,255,255,0.16); border-radius: 12px;
       padding: 6px 11px; font-size: 13px; font-weight: 700;
-      letter-spacing: 0.3px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
     .pill span { color: #38bdf8; font-variant-numeric: tabular-nums; }
     .btn {
       pointer-events: auto; cursor: pointer;
-      background: rgba(15, 23, 42, 0.82); color: #fff;
-      border: 1px solid rgba(255,255,255,0.22); border-radius: 12px;
+      background: rgba(15, 23, 42, 0.84); color: #fff;
+      border: 1px solid rgba(255,255,255,0.24); border-radius: 12px;
       padding: 6px 11px; font-size: 13px; font-weight: 700;
     }
     .btn:active { transform: scale(0.95); background: rgba(56, 189, 248, 0.45); }
 
-    /* Warnings & Hints */
     #banner {
       background: rgba(15, 23, 42, 0.78); color: #fde047;
       padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      transition: opacity 0.25s; border: 1px solid rgba(253, 224, 71, 0.35);
-      white-space: nowrap;
+      transition: opacity 0.25s; border: 1px solid rgba(253, 224, 71, 0.35); white-space: nowrap;
     }
     #stall-warn {
       background: rgba(220, 38, 38, 0.9); color: #fff;
@@ -50,64 +43,54 @@
     }
     #error-box {
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      max-width: 88vw; background: rgba(127, 29, 29, 0.95); color: #fff;
+      max-width: 90vw; background: rgba(127, 29, 29, 0.95); color: #fff;
       border: 2px solid #fca5a5; border-radius: 14px; padding: 14px 18px;
       font-size: 13px; line-height: 1.45; z-index: 30; display: none; text-align: center;
+      word-break: break-word;
     }
 
-    /* Crash Overlay */
     #crash-screen {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
       display: none; flex-direction: column; align-items: center; justify-content: center;
       z-index: 20; color: #fff; text-align: center; gap: 14px; backdrop-filter: blur(4px);
     }
-    #crash-screen h1 { font-size: 36px; color: #f87171; letter-spacing: 1px; }
-    #crash-screen p { font-size: 15px; opacity: 0.9; }
+    #crash-screen h1 { font-size: 36px; color: #f87171; }
     #crash-reset {
       pointer-events: auto; cursor: pointer;
       background: #38bdf8; color: #0f172a; border: none; border-radius: 14px;
       padding: 12px 26px; font-size: 16px; font-weight: 800;
-      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
     }
 
-    /* Mobile Touch Controls */
     #joy-zone {
-      position: fixed; bottom: 26px; left: 22px;
-      width: 124px; height: 124px; border-radius: 50%;
+      position: fixed; bottom: 24px; left: 22px;
+      width: 122px; height: 122px; border-radius: 50%;
       background: rgba(15, 23, 42, 0.38); border: 2px solid rgba(255,255,255,0.3);
       display: flex; align-items: center; justify-content: center;
       z-index: 12; touch-action: none;
     }
     #joy-knob {
-      width: 50px; height: 50px; border-radius: 50%;
-      background: rgba(56, 189, 248, 0.88); border: 2px solid #fff;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.35); pointer-events: none;
+      width: 48px; height: 48px; border-radius: 50%;
+      background: rgba(56, 189, 248, 0.88); border: 2px solid #fff; pointer-events: none;
     }
     #joy-label {
       position: absolute; bottom: -20px; font-size: 11px; font-weight: 700;
-      color: rgba(255,255,255,0.92); text-shadow: 0 1px 3px rgba(0,0,0,0.65);
-      pointer-events: none;
+      color: rgba(255,255,255,0.92); text-shadow: 0 1px 3px rgba(0,0,0,0.65); pointer-events: none;
     }
 
     #thr-wrap {
-      position: fixed; bottom: 26px; right: 22px;
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
-      z-index: 12;
+      position: fixed; bottom: 24px; right: 22px;
+      display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 12;
     }
     #thr-bar {
-      width: 48px; height: 144px; border-radius: 24px;
+      width: 48px; height: 142px; border-radius: 24px;
       background: rgba(15, 23, 42, 0.45); border: 2px solid rgba(255,255,255,0.3);
       position: relative; overflow: hidden; touch-action: none;
     }
     #thr-fill {
       position: absolute; bottom: 0; left: 0; right: 0; height: 0%;
-      background: linear-gradient(to top, #22c55e, #eab308, #ef4444);
-      pointer-events: none;
+      background: linear-gradient(to top, #22c55e, #eab308, #ef4444); pointer-events: none;
     }
-    #thr-label {
-      font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.92);
-      text-shadow: 0 1px 3px rgba(0,0,0,0.65);
-    }
+    #thr-label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.92); text-shadow: 0 1px 3px rgba(0,0,0,0.65); }
 
     #desktop-hint {
       position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
@@ -132,7 +115,7 @@
         <button class="btn" id="reset-btn">Reset (R)</button>
       </div>
     </div>
-    <div id="banner">Slide Throttle UP to take off!</div>
+    <div id="banner">Starting 3D engine...</div>
     <div id="stall-warn">STALL — ADD THROTTLE</div>
   </div>
 
@@ -155,80 +138,78 @@
 
   <div id="desktop-hint">W/S Pitch · A/D Roll · Q/E Yaw · Shift/Ctrl Throttle · R Reset</div>
 
+  <!-- Separate error catcher so even paste/syntax bugs show on screen -->
   <script>
-    (function () {
-      const errorBox = document.getElementById('error-box');
-      function showError(msg) {
-        errorBox.style.display = 'block';
-        errorBox.innerHTML = '<strong>Graphics Error:</strong><br>' + msg;
+    window.showGameError = function (msg) {
+      var box = document.getElementById('error-box');
+      if (box) {
+        box.style.display = 'block';
+        box.innerHTML = '<strong>Error:</strong><br>' + String(msg);
       }
+    };
+    window.onerror = function (msg, src, line) {
+      window.showGameError(msg + ' (line ' + line + ')');
+    };
+  </script>
 
-      // --- 1. Init WebGL (Zero external dependencies) ---
+  <script>
+    try {
       const canvas = document.getElementById('glcanvas');
       const gl = canvas.getContext('webgl', { antialias: true }) || canvas.getContext('experimental-webgl');
       if (!gl) {
-        showError('WebGL is not available in this browser. Try opening this link directly in Chrome or Safari.');
-        return;
+        window.showGameError('WebGL is disabled in this browser. Tap the 3 dots and choose "Open in Chrome".');
+        throw new Error('No WebGL');
       }
 
-      const vsSrc = `
-        attribute vec3 aPos;
-        attribute vec3 aNorm;
-        attribute vec3 aCol;
-        uniform mat4 uVP;
-        uniform mat4 uModel;
-        uniform vec3 uCamPos;
-        varying vec3 vNorm;
-        varying vec3 vCol;
-        varying float vDist;
-        void main() {
-          vec4 wp = uModel * vec4(aPos, 1.0);
-          vNorm = normalize(mat3(uModel) * aNorm);
-          vCol = aCol;
-          vDist = length(uCamPos - wp.xyz);
-          gl_Position = uVP * wp;
-        }
-      `;
-      const fsSrc = `
-        precision mediump float;
-        varying vec3 vNorm;
-        varying vec3 vCol;
-        varying float vDist;
-        void main() {
-          vec3 n = normalize(vNorm);
-          vec3 sunDir = normalize(vec3(0.45, 0.82, 0.35));
-          float diff = max(dot(n, sunDir), 0.0);
-          vec3 hemi = mix(vec3(0.40, 0.50, 0.48), vec3(0.72, 0.82, 0.90), n.y * 0.5 + 0.5);
-          vec3 lit = vCol * (hemi * 0.72 + vec3(1.0, 0.97, 0.90) * diff * 0.65);
-          float fog = clamp(1.0 - exp(-vDist * 0.00050), 0.0, 0.92);
-          vec3 sky = vec3(0.529, 0.808, 0.980);
-          gl_FragColor = vec4(mix(lit, sky, fog), 1.0);
-        }
-      `;
+      const vsSrc = [
+        'attribute vec3 aPos;',
+        'attribute vec3 aNorm;',
+        'attribute vec3 aCol;',
+        'uniform mat4 uVP;',
+        'uniform mat4 uModel;',
+        'uniform vec3 uCamPos;',
+        'varying vec3 vNorm;',
+        'varying vec3 vCol;',
+        'varying float vDist;',
+        'void main() {',
+        '  vec4 wp = uModel * vec4(aPos, 1.0);',
+        '  mat3 nMat = mat3(uModel[0].xyz, uModel[1].xyz, uModel[2].xyz);',
+        '  vNorm = normalize(nMat * aNorm);',
+        '  vCol = aCol;',
+        '  vDist = length(uCamPos - wp.xyz);',
+        '  gl_Position = uVP * wp;',
+        '}'
+      ].join('\n');
+
+      const fsSrc = [
+        'precision mediump float;',
+        'varying vec3 vNorm;',
+        'varying vec3 vCol;',
+        'varying float vDist;',
+        'void main() {',
+        '  vec3 n = normalize(vNorm);',
+        '  vec3 sunDir = normalize(vec3(0.45, 0.82, 0.35));',
+        '  float diff = max(dot(n, sunDir), 0.0);',
+        '  vec3 hemi = mix(vec3(0.40, 0.50, 0.48), vec3(0.72, 0.82, 0.90), n.y * 0.5 + 0.5);',
+        '  vec3 lit = vCol * (hemi * 0.72 + vec3(1.0, 0.97, 0.90) * diff * 0.65);',
+        '  float fog = clamp(1.0 - exp(-vDist * 0.00050), 0.0, 0.92);',
+        '  gl_FragColor = vec4(mix(lit, vec3(0.529, 0.808, 0.980), fog), 1.0);',
+        '}'
+      ].join('\n');
 
       function compile(type, src) {
         const s = gl.createShader(type);
         gl.shaderSource(s, src);
         gl.compileShader(s);
-        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-          throw new Error(gl.getShaderInfoLog(s));
-        }
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
         return s;
       }
 
-      let prog;
-      try {
-        prog = gl.createProgram();
-        gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
-        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
-        gl.linkProgram(prog);
-        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-          throw new Error(gl.getProgramInfoLog(prog));
-        }
-      } catch (e) {
-        showError(e.message);
-        return;
-      }
+      const prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
 
       gl.useProgram(prog);
       gl.enable(gl.DEPTH_TEST);
@@ -241,59 +222,39 @@
       const uModel = gl.getUniformLocation(prog, 'uModel');
       const uCamPos = gl.getUniformLocation(prog, 'uCamPos');
 
-      // --- 2. Tiny 3D Math Helpers ---
-      function hexToRGB(hex) {
-        return [((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255];
-      }
-      function mat4Ident() {
-        const m = new Float32Array(16);
-        m[0] = m[5] = m[10] = m[15] = 1;
-        return m;
-      }
-      function mat4Mul(a, b, out = new Float32Array(16)) {
+      function hexToRGB(hex) { return [((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255]; }
+      function mat4Ident() { const m = new Float32Array(16); m[0] = m[5] = m[10] = m[15] = 1; return m; }
+      function mat4Mul(a, b) {
+        const out = new Float32Array(16);
         for (let j = 0; j < 4; j++) {
           const b0 = b[j * 4], b1 = b[j * 4 + 1], b2 = b[j * 4 + 2], b3 = b[j * 4 + 3];
-          for (let i = 0; i < 4; i++) {
-            out[j * 4 + i] = a[i] * b0 + a[4 + i] * b1 + a[8 + i] * b2 + a[12 + i] * b3;
-          }
+          for (let i = 0; i < 4; i++) out[j * 4 + i] = a[i] * b0 + a[4 + i] * b1 + a[8 + i] * b2 + a[12 + i] * b3;
         }
         return out;
       }
       function mat4Perspective(fovDeg, aspect, near, far) {
-        const f = 1 / Math.tan((fovDeg * Math.PI) / 360);
-        const nf = 1 / (near - far);
+        const f = 1 / Math.tan((fovDeg * Math.PI) / 360), nf = 1 / (near - far);
         const m = new Float32Array(16);
-        m[0] = f / aspect;
-        m[5] = f;
-        m[10] = (far + near) * nf;
-        m[11] = -1;
-        m[14] = 2 * far * near * nf;
+        m[0] = f / aspect; m[5] = f; m[10] = (far + near) * nf; m[11] = -1; m[14] = 2 * far * near * nf;
         return m;
       }
       function mat4LookAt(eye, target) {
         let zx = eye.x - target.x, zy = eye.y - target.y, zz = eye.z - target.z;
-        let zl = Math.hypot(zx, zy, zz) || 1;
+        const zl = Math.hypot(zx, zy, zz) || 1;
         zx /= zl; zy /= zl; zz /= zl;
-        let xx = zz, xy = 0, xz = -zx; // cross((0,1,0), z)
-        let xl = Math.hypot(xx, xy, xz);
+        let xx = zz, xy = 0, xz = -zx;
+        const xl = Math.hypot(xx, xy, xz);
         if (xl < 0.0001) { xx = 1; xy = 0; xz = 0; } else { xx /= xl; xy /= xl; xz /= xl; }
-        const yx = zy * xz - zz * xy;
-        const yy = zz * xx - zx * xz;
-        const yz = zx * xy - zy * xx;
+        const yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
         const m = new Float32Array(16);
-        m[0] = xx; m[1] = yx; m[2] = zx; m[3] = 0;
-        m[4] = xy; m[5] = yy; m[6] = zy; m[7] = 0;
-        m[8] = xz; m[9] = yz; m[10] = zz; m[11] = 0;
+        m[0] = xx; m[1] = yx; m[2] = zx; m[4] = xy; m[5] = yy; m[6] = zy; m[8] = xz; m[9] = yz; m[10] = zz;
         m[12] = -(xx * eye.x + xy * eye.y + xz * eye.z);
         m[13] = -(yx * eye.x + yy * eye.y + yz * eye.z);
         m[14] = -(zx * eye.x + zy * eye.y + zz * eye.z);
         m[15] = 1;
         return m;
       }
-      function quatAxisAngle(ax, ay, az, angle) {
-        const s = Math.sin(angle * 0.5);
-        return { x: ax * s, y: ay * s, z: az * s, w: Math.cos(angle * 0.5) };
-      }
+      function quatAxisAngle(ax, ay, az, a) { const s = Math.sin(a * 0.5); return { x: ax * s, y: ay * s, z: az * s, w: Math.cos(a * 0.5) }; }
       function quatMul(a, b) {
         return {
           x: a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
@@ -302,43 +263,29 @@
           w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z
         };
       }
-      function quatNorm(q) {
-        const l = Math.hypot(q.x, q.y, q.z, q.w) || 1;
-        q.x /= l; q.y /= l; q.z /= l; q.w /= l;
-        return q;
-      }
+      function quatNorm(q) { const l = Math.hypot(q.x, q.y, q.z, q.w) || 1; q.x /= l; q.y /= l; q.z /= l; q.w /= l; return q; }
       function applyQuat(vx, vy, vz, q) {
-        const tx = 2 * (q.y * vz - q.z * vy);
-        const ty = 2 * (q.z * vx - q.x * vz);
-        const tz = 2 * (q.x * vy - q.y * vx);
-        return {
-          x: vx + q.w * tx + (q.y * tz - q.z * ty),
-          y: vy + q.w * ty + (q.z * tx - q.x * tz),
-          z: vz + q.w * tz + (q.x * ty - q.y * tx)
-        };
+        const tx = 2 * (q.y * vz - q.z * vy), ty = 2 * (q.z * vx - q.x * vz), tz = 2 * (q.x * vy - q.y * vx);
+        return { x: vx + q.w * tx + (q.y * tz - q.z * ty), y: vy + q.w * ty + (q.z * tx - q.x * tz), z: vz + q.w * tz + (q.x * ty - q.y * tx) };
       }
       function mat4FromQuatPos(q, p) {
         const x2 = q.x + q.x, y2 = q.y + q.y, z2 = q.z + q.z;
-        const xx = q.x * x2, xy = q.x * y2, xz = q.x * z2;
-        const yy = q.y * y2, yz = q.y * z2, zz = q.z * z2;
+        const xx = q.x * x2, xy = q.x * y2, xz = q.x * z2, yy = q.y * y2, yz = q.y * z2, zz = q.z * z2;
         const wx = q.w * x2, wy = q.w * y2, wz = q.w * z2;
         const m = new Float32Array(16);
-        m[0] = 1 - (yy + zz); m[1] = xy + wz; m[2] = xz - wy; m[3] = 0;
-        m[4] = xy - wz; m[5] = 1 - (xx + zz); m[6] = yz + wx; m[7] = 0;
-        m[8] = xz + wy; m[9] = yz - wx; m[10] = 1 - (xx + yy); m[11] = 0;
+        m[0] = 1 - (yy + zz); m[1] = xy + wz; m[2] = xz - wy;
+        m[4] = xy - wz; m[5] = 1 - (xx + zz); m[6] = yz + wx;
+        m[8] = xz + wy; m[9] = yz - wx; m[10] = 1 - (xx + yy);
         m[12] = p.x; m[13] = p.y; m[14] = p.z; m[15] = 1;
         return m;
       }
 
-      // --- 3. Low-Poly Mesh Builder ---
       function createBuilder() {
         const data = [];
         function addTri(a, b, c, rgb) {
           const e1x = b[0] - a[0], e1y = b[1] - a[1], e1z = b[2] - a[2];
           const e2x = c[0] - a[0], e2y = c[1] - a[1], e2z = c[2] - a[2];
-          let nx = e1y * e2z - e1z * e2y;
-          let ny = e1z * e2x - e1x * e2z;
-          let nz = e1x * e2y - e1y * e2x;
+          let nx = e1y * e2z - e1z * e2y, ny = e1z * e2x - e1x * e2z, nz = e1x * e2y - e1y * e2x;
           const nl = Math.hypot(nx, ny, nz) || 1;
           nx /= nl; ny /= nl; nz /= nl;
           data.push(
@@ -347,64 +294,40 @@
             c[0], c[1], c[2], nx, ny, nz, rgb[0], rgb[1], rgb[2]
           );
         }
-        function addQuad(a, b, c, d, rgb) {
-          addTri(a, b, c, rgb);
-          addTri(a, c, d, rgb);
-        }
+        function addQuad(a, b, c, d, rgb) { addTri(a, b, c, rgb); addTri(a, c, d, rgb); }
         function addBox(cx, cy, cz, w, h, d, hex) {
           const rgb = hexToRGB(hex);
-          const x0 = cx - w / 2, x1 = cx + w / 2;
-          const y0 = cy - h / 2, y1 = cy + h / 2;
-          const z0 = cz - d / 2, z1 = cz + d / 2;
-          addQuad([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], rgb); // +Y
-          addQuad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], rgb); // -Y
-          addQuad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], rgb); // +Z
-          addQuad([x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], rgb); // -Z
-          addQuad([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], rgb); // +X
-          addQuad([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], rgb); // -X
+          const x0 = cx - w / 2, x1 = cx + w / 2, y0 = cy - h / 2, y1 = cy + h / 2, z0 = cz - d / 2, z1 = cz + d / 2;
+          addQuad([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], rgb);
+          addQuad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], rgb);
+          addQuad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], rgb);
+          addQuad([x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], rgb);
+          addQuad([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], rgb);
+          addQuad([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], rgb);
         }
-        function addFrustum(cx, y0, cz, rBot, rTop, h, segs, hex) {
-          const rgb = hexToRGB(hex);
-          const y1 = y0 + h;
+        function addFrustum(cx, y0, cz, rB, rT, h, segs, hex) {
+          const rgb = hexToRGB(hex), y1 = y0 + h;
           for (let i = 0; i < segs; i++) {
-            const a0 = (i / segs) * Math.PI * 2;
-            const a1 = ((i + 1) / segs) * Math.PI * 2;
-            const c0 = Math.cos(a0), s0 = Math.sin(a0);
-            const c1 = Math.cos(a1), s1 = Math.sin(a1);
-            const b0 = [cx + rBot * c0, y0, cz + rBot * s0];
-            const b1 = [cx + rBot * c1, y0, cz + rBot * s1];
-            const t0 = [cx + rTop * c0, y1, cz + rTop * s0];
-            const t1 = [cx + rTop * c1, y1, cz + rTop * s1];
-            if (rTop > 0.001) {
-              addQuad(b1, b0, t0, t1, rgb);
-              addTri([cx, y1, cz], t1, t0, rgb);
-            } else {
-              addTri(b1, b0, [cx, y1, cz], rgb);
-            }
-            if (rBot > 0.001) {
-              addTri([cx, y0, cz], b0, b1, rgb);
-            }
+            const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
+            const b0 = [cx + rB * Math.cos(a0), y0, cz + rB * Math.sin(a0)];
+            const b1 = [cx + rB * Math.cos(a1), y0, cz + rB * Math.sin(a1)];
+            const t0 = [cx + rT * Math.cos(a0), y1, cz + rT * Math.sin(a0)];
+            const t1 = [cx + rT * Math.cos(a1), y1, cz + rT * Math.sin(a1)];
+            if (rT > 0.001) { addQuad(b1, b0, t0, t1, rgb); addTri([cx, y1, cz], t1, t0, rgb); }
+            else { addTri(b1, b0, [cx, y1, cz], rgb); }
           }
         }
-        function addNoseCone(cx, cy, czBase, radius, len, segs, hex) {
-          const rgb = hexToRGB(hex);
-          const tip = [cx, cy, czBase - len];
-          const baseC = [cx, cy, czBase];
+        function addNoseCone(cx, cy, czB, r, len, segs, hex) {
+          const rgb = hexToRGB(hex), tip = [cx, cy, czB - len];
           for (let i = 0; i < segs; i++) {
-            const a0 = (i / segs) * Math.PI * 2;
-            const a1 = ((i + 1) / segs) * Math.PI * 2;
-            const p0 = [cx + radius * Math.cos(a0), cy + radius * Math.sin(a0), czBase];
-            const p1 = [cx + radius * Math.cos(a1), cy + radius * Math.sin(a1), czBase];
-            addTri(p0, p1, tip, rgb);
-            addTri(baseC, p1, p0, rgb);
+            const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
+            addTri([cx + r * Math.cos(a0), cy + r * Math.sin(a0), czB], [cx + r * Math.cos(a1), cy + r * Math.sin(a1), czB], tip, rgb);
           }
         }
-        function addWheel(cx, cy, cz, r, width, segs, hex) {
-          const rgb = hexToRGB(hex);
-          const xL = cx - width / 2, xR = cx + width / 2;
+        function addWheel(cx, cy, cz, r, w, segs, hex) {
+          const rgb = hexToRGB(hex), xL = cx - w / 2, xR = cx + w / 2;
           for (let i = 0; i < segs; i++) {
-            const a0 = (i / segs) * Math.PI * 2;
-            const a1 = ((i + 1) / segs) * Math.PI * 2;
+            const a0 = (i / segs) * Math.PI * 2, a1 = ((i + 1) / segs) * Math.PI * 2;
             const y0 = cy + r * Math.cos(a0), z0 = cz + r * Math.sin(a0);
             const y1 = cy + r * Math.cos(a1), z1 = cz + r * Math.sin(a1);
             addQuad([xL, y0, z0], [xR, y0, z0], [xR, y1, z1], [xL, y1, z1], rgb);
@@ -413,17 +336,15 @@
           }
         }
         function addOcta(cx, cy, cz, rx, ry, rz, hex) {
-          const rgb = hexToRGB(hex);
-          const top = [cx, cy + ry, cz], bot = [cx, cy - ry, cz];
+          const rgb = hexToRGB(hex), top = [cx, cy + ry, cz], bot = [cx, cy - ry, cz];
           const p0 = [cx + rx, cy, cz], p1 = [cx, cy, cz - rz], p2 = [cx - rx, cy, cz], p3 = [cx, cy, cz + rz];
           addTri(p0, p1, top, rgb); addTri(p1, p2, top, rgb); addTri(p2, p3, top, rgb); addTri(p3, p0, top, rgb);
           addTri(p1, p0, bot, rgb); addTri(p2, p1, bot, rgb); addTri(p3, p2, bot, rgb); addTri(p0, p3, bot, rgb);
         }
         function build() {
-          const arr = new Float32Array(data);
           const buf = gl.createBuffer();
           gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-          gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
           return { buf, count: data.length / 9 };
         }
         return { addTri, addQuad, addBox, addFrustum, addNoseCone, addWheel, addOcta, build };
@@ -432,47 +353,61 @@
       function drawMesh(mesh, modelMat) {
         gl.uniformMatrix4fv(uModel, false, modelMat);
         gl.bindBuffer(gl.ARRAY_BUFFER, mesh.buf);
-        gl.enableVertexAttribArray(locPos);
-        gl.vertexAttribPointer(locPos, 3, gl.FLOAT, false, 36, 0);
-        gl.enableVertexAttribArray(locNorm);
-        gl.vertexAttribPointer(locNorm, 3, gl.FLOAT, false, 36, 12);
-        gl.enableVertexAttribArray(locCol);
-        gl.vertexAttribPointer(locCol, 3, gl.FLOAT, false, 36, 24);
+        gl.enableVertexAttribArray(locPos); gl.vertexAttribPointer(locPos, 3, gl.FLOAT, false, 36, 0);
+        gl.enableVertexAttribArray(locNorm); gl.vertexAttribPointer(locNorm, 3, gl.FLOAT, false, 36, 12);
+        gl.enableVertexAttribArray(locCol); gl.vertexAttribPointer(locCol, 3, gl.FLOAT, false, 36, 24);
         gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
       }
 
-      // --- 4. Build the Low-Poly World ---
+      // --- World ---
       const RUNWAY_Y = 2.0;
       const worldB = createBuilder();
-
-      // Ocean
-      const oceanRGB = hexToRGB(0x1d8cf8);
-      worldB.addQuad([-4000, 0, 4000], [4000, 0, 4000], [4000, 0, -4000], [-4000, 0, -4000], oceanRGB);
-
-      // Main Runway Island
-      worldB.addBox(0, 0.55, 0, 134, 1.1, 344, 0xf4d08b); // Beach
-      worldB.addBox(0, 1.0, 0, 114, 2.0, 324, 0x4ade80);  // Grass top at y = 2.0
-      worldB.addBox(0, RUNWAY_Y + 0.08, 0, 24, 0.16, 276, 0x334155); // Asphalt
-      for (let z = -124; z <= 124; z += 16) {
-        worldB.addBox(0, RUNWAY_Y + 0.19, z, 1.0, 0.08, 7.2, 0xffffff); // Dashes
-      }
-      // Threshold markings at runway ends
+      worldB.addQuad([-4000, 0, 4000], [4000, 0, 4000], [4000, 0, -4000], [-4000, 0, -4000], hexToRGB(0x1d8cf8));
+      worldB.addBox(0, 0.55, 0, 134, 1.1, 344, 0xf4d08b);
+      worldB.addBox(0, 1.0, 0, 114, 2.0, 324, 0x4ade80);
+      worldB.addBox(0, RUNWAY_Y + 0.08, 0, 24, 0.16, 276, 0x334155);
+      for (let z = -124; z <= 124; z += 16) worldB.addBox(0, RUNWAY_Y + 0.19, z, 1.0, 0.08, 7.2, 0xffffff);
       for (let x = -8; x <= 8; x += 4) {
         worldB.addBox(x, RUNWAY_Y + 0.19, 130, 1.6, 0.08, 9, 0xffffff);
         worldB.addBox(x, RUNWAY_Y + 0.19, -130, 1.6, 0.08, 9, 0xffffff);
       }
 
-      // Hangar next to runway
-      const hx = -34, hz = 70;
+      const hx = -34, hz = 70, roofRGB = hexToRGB(0xef4444), rY0 = RUNWAY_Y + 10, rY1 = RUNWAY_Y + 15.5;
       worldB.addBox(hx, RUNWAY_Y + 5, hz, 20, 10, 28, 0xe2e8f0);
-      worldB.addBox(hx + 10.1, RUNWAY_Y + 3.8, hz, 0.4, 7.6, 16, 0x1e293b); // Door
-      // Red sloped roof
-      const roofRGB = hexToRGB(0xef4444);
-      const rY0 = RUNWAY_Y + 10, rY1 = RUNWAY_Y + 15.5;
+      worldB.addBox(hx + 10.1, RUNWAY_Y + 3.8, hz, 0.4, 7.6, 16, 0x1e293b);
       worldB.addQuad([hx - 11, rY0, hz + 14.5], [hx, rY1, hz + 14.5], [hx, rY1, hz - 14.5], [hx - 11, rY0, hz - 14.5], roofRGB);
       worldB.addQuad([hx, rY1, hz + 14.5], [hx + 11, rY0, hz + 14.5], [hx + 11, rY0, hz - 14.5], [hx, rY1, hz - 14.5], roofRGB);
       worldB.addTri([hx - 11, rY0, hz + 14.5], [hx + 11, rY0, hz + 14.5], [hx, rY1, hz + 14.5], roofRGB);
       worldB.addTri([hx + 11, rY0, hz - 14.5], [hx - 11, rY0, hz - 14.5], [hx, rY1, hz - 14.5], roofRGB);
 
-      function addTree(x, y, z, s = 1) {
-        worldB.addFru
+      function addTree(x, y, z, s) {
+        worldB.addFrustum(x, y, z, 0.65 * s, 0.45 * s, 3.0 * s, 5, 0x7c4a2d);
+        worldB.addFrustum(x, y + 2.4 * s, z, 2.7 * s, 0, 5.4 * s, 6, 0x16a34a);
+        worldB.addFrustum(x, y + 5.2 * s, z, 1.9 * s, 0, 4.2 * s, 6, 0x22c55e);
+      }
+      let seed = 42;
+      function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+      for (let i = 0; i < 24; i++) {
+        const x = (i % 2 === 0 ? 1 : -1) * (26 + rand() * 26), z = -140 + rand() * 280;
+        if (x < -16 && z > 44 && z < 98) continue;
+        addTree(x, RUNWAY_Y, z, 0.9 + rand() * 0.6);
+      }
+
+      const islands = [
+        { x: -340, z: -420, r: 120, peakH: 95 }, { x: 380, z: -360, r: 140, peakH: 125 },
+        { x: 40, z: -760, r: 170, peakH: 160 }, { x: -560, z: 120, r: 130, peakH: 85 },
+        { x: 540, z: 220, r: 115, peakH: 75 }, { x: -240, z: 580, r: 150, peakH: 110 },
+        { x: 340, z: 620, r: 135, peakH: 90 }, { x: -720, z: -780, r: 190, peakH: 185 },
+        { x: 760, z: -720, r: 165, peakH: 150 }, { x: 0, z: -1250, r: 220, peakH: 210 }
+      ];
+      islands.forEach((isl) => {
+        worldB.addFrustum(isl.x, 0, isl.z, isl.r, isl.r * 0.85, 4.5, 9, 0xf4d08b);
+        worldB.addFrustum(isl.x, 4.5, isl.z, isl.r * 0.84, isl.r * 0.72, 4.8, 9, 0x34d399);
+        worldB.addFrustum(isl.x, 8.8, isl.z, isl.r * 0.56, 0, isl.peakH, 7, 0x64748b);
+        if (isl.peakH > 100) {
+          const capH = isl.peakH * 0.34;
+          worldB.addFrustum(isl.x, 8.8 + isl.peakH - capH + 0.5, isl.z, isl.r * 0.56 * 0.36, 0, capH, 7, 0xf8fafc);
+        }
+        for (let t = 0; t < 7; t++) {
+          const a = (t / 7) * Math.PI * 2 + rand() * 0.5, d = isl.r * (0.58 + rand() * 0.12);
+          addTre
