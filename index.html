@@ -6,49 +6,51 @@
   <title>Plane Builder 3D - Step 1</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #7ec8ff; font-family: system-ui, -apple-system, sans-serif; touch-action: none; }
-    canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: block; z-index: 1; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #87cefa; font-family: system-ui, -apple-system, sans-serif; touch-action: none; }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; }
 
-    /* Top HUD */
-    #hud {
-      position: fixed; top: 12px; left: 12px; right: 12px;
-      display: flex; justify-content: space-between; align-items: flex-start;
-      pointer-events: none; z-index: 10; gap: 8px; flex-wrap: wrap;
+    /* Top HUD Wrapper (prevents overlap in portrait & landscape) */
+    #top-ui {
+      position: fixed; top: 10px; left: 10px; right: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      pointer-events: none; z-index: 10;
     }
-    .hud-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    #hud {
+      width: 100%; display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .hud-group { display: flex; gap: 6px; flex-wrap: wrap; }
     .pill {
-      background: rgba(15, 23, 42, 0.72); color: #f8fafc;
+      background: rgba(15, 23, 42, 0.74); color: #f8fafc;
       backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
       border: 1px solid rgba(255,255,255,0.16); border-radius: 12px;
-      padding: 7px 12px; font-size: 13px; font-weight: 700;
+      padding: 6px 11px; font-size: 13px; font-weight: 700;
       letter-spacing: 0.3px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
     }
     .pill span { color: #38bdf8; font-variant-numeric: tabular-nums; }
     .btn {
       pointer-events: auto; cursor: pointer;
-      background: rgba(15, 23, 42, 0.8); color: #fff;
+      background: rgba(15, 23, 42, 0.82); color: #fff;
       border: 1px solid rgba(255,255,255,0.22); border-radius: 12px;
-      padding: 7px 12px; font-size: 13px; font-weight: 700;
+      padding: 6px 11px; font-size: 13px; font-weight: 700;
     }
     .btn:active { transform: scale(0.95); background: rgba(56, 189, 248, 0.45); }
 
-    /* Warnings, Loading & Errors */
+    /* Warnings & Hints */
     #banner {
-      position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
       background: rgba(15, 23, 42, 0.78); color: #fde047;
       padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
-      pointer-events: none; z-index: 10; transition: opacity 0.25s;
-      border: 1px solid rgba(253, 224, 71, 0.35); white-space: nowrap;
+      transition: opacity 0.25s; border: 1px solid rgba(253, 224, 71, 0.35);
+      white-space: nowrap;
     }
     #stall-warn {
-      position: fixed; top: 104px; left: 50%; transform: translateX(-50%);
-      background: rgba(220, 38, 38, 0.88); color: #fff;
+      background: rgba(220, 38, 38, 0.9); color: #fff;
       padding: 6px 16px; border-radius: 999px; font-size: 14px; font-weight: 800;
-      pointer-events: none; z-index: 10; display: none; letter-spacing: 1px;
+      display: none; letter-spacing: 1px;
     }
     #error-box {
       position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      max-width: 88vw; background: rgba(127, 29, 29, 0.94); color: #fff;
+      max-width: 88vw; background: rgba(127, 29, 29, 0.95); color: #fff;
       border: 2px solid #fca5a5; border-radius: 14px; padding: 14px 18px;
       font-size: 13px; line-height: 1.45; z-index: 30; display: none; text-align: center;
     }
@@ -70,31 +72,31 @@
 
     /* Mobile Touch Controls */
     #joy-zone {
-      position: fixed; bottom: 22px; left: 22px;
-      width: 126px; height: 126px; border-radius: 50%;
-      background: rgba(15, 23, 42, 0.38); border: 2px solid rgba(255,255,255,0.28);
+      position: fixed; bottom: 26px; left: 22px;
+      width: 124px; height: 124px; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.38); border: 2px solid rgba(255,255,255,0.3);
       display: flex; align-items: center; justify-content: center;
       z-index: 12; touch-action: none;
     }
     #joy-knob {
-      width: 52px; height: 52px; border-radius: 50%;
-      background: rgba(56, 189, 248, 0.85); border: 2px solid #fff;
+      width: 50px; height: 50px; border-radius: 50%;
+      background: rgba(56, 189, 248, 0.88); border: 2px solid #fff;
       box-shadow: 0 4px 12px rgba(0,0,0,0.35); pointer-events: none;
     }
     #joy-label {
       position: absolute; bottom: -20px; font-size: 11px; font-weight: 700;
-      color: rgba(255,255,255,0.9); text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+      color: rgba(255,255,255,0.92); text-shadow: 0 1px 3px rgba(0,0,0,0.65);
       pointer-events: none;
     }
 
     #thr-wrap {
-      position: fixed; bottom: 22px; right: 22px;
+      position: fixed; bottom: 26px; right: 22px;
       display: flex; flex-direction: column; align-items: center; gap: 6px;
       z-index: 12;
     }
     #thr-bar {
-      width: 48px; height: 146px; border-radius: 24px;
-      background: rgba(15, 23, 42, 0.45); border: 2px solid rgba(255,255,255,0.28);
+      width: 48px; height: 144px; border-radius: 24px;
+      background: rgba(15, 23, 42, 0.45); border: 2px solid rgba(255,255,255,0.3);
       position: relative; overflow: hidden; touch-action: none;
     }
     #thr-fill {
@@ -103,8 +105,8 @@
       pointer-events: none;
     }
     #thr-label {
-      font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.9);
-      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+      font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.92);
+      text-shadow: 0 1px 3px rgba(0,0,0,0.65);
     }
 
     #desktop-hint {
@@ -116,20 +118,24 @@
   </style>
 </head>
 <body>
-  <div id="hud">
-    <div class="hud-group">
-      <div class="pill">SPD <span id="spd">0</span> kts</div>
-      <div class="pill">ALT <span id="alt">0</span> m</div>
-      <div class="pill">THR <span id="thr">0</span>%</div>
+  <canvas id="glcanvas"></canvas>
+
+  <div id="top-ui">
+    <div id="hud">
+      <div class="hud-group">
+        <div class="pill">SPD <span id="spd">0</span> kts</div>
+        <div class="pill">ALT <span id="alt">0</span> m</div>
+        <div class="pill">THR <span id="thr">0</span>%</div>
+      </div>
+      <div class="hud-group">
+        <button class="btn" id="invert-btn">Pitch: Flight</button>
+        <button class="btn" id="reset-btn">Reset (R)</button>
+      </div>
     </div>
-    <div class="hud-group">
-      <button class="btn" id="invert-btn">Pitch: Flight</button>
-      <button class="btn" id="reset-btn">Reset (R)</button>
-    </div>
+    <div id="banner">Slide Throttle UP to take off!</div>
+    <div id="stall-warn">STALL — ADD THROTTLE</div>
   </div>
 
-  <div id="banner">Loading 3D engine...</div>
-  <div id="stall-warn">STALL — ADD THROTTLE</div>
   <div id="error-box"></div>
 
   <div id="crash-screen">
@@ -138,7 +144,6 @@
     <button id="crash-reset">Respawn on Runway</button>
   </div>
 
-  <!-- Touch Controls -->
   <div id="joy-zone">
     <div id="joy-knob"></div>
     <div id="joy-label">STEER</div>
@@ -151,358 +156,323 @@
   <div id="desktop-hint">W/S Pitch · A/D Roll · Q/E Yaw · Shift/Ctrl Throttle · R Reset</div>
 
   <script>
-    const errorBox = document.getElementById('error-box');
-    const bannerEl = document.getElementById('banner');
+    (function () {
+      const errorBox = document.getElementById('error-box');
+      function showError(msg) {
+        errorBox.style.display = 'block';
+        errorBox.innerHTML = '<strong>Graphics Error:</strong><br>' + msg;
+      }
 
-    function showError(msg) {
-      errorBox.style.display = 'block';
-      errorBox.innerHTML = '<strong>3D Load Issue:</strong><br>' + msg;
-    }
-
-    window.addEventListener('error', (e) => {
-      if (e && e.message) showError(e.message);
-    });
-
-    // Try multiple CDNs in case one is blocked by a network/VPN
-    const THREE_CDNS = [
-      'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
-      'https://unpkg.com/three@0.128.0/build/three.min.js',
-      'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'
-    ];
-
-    function loadThree(idx) {
-      if (idx >= THREE_CDNS.length) {
-        showError('Could not download Three.js from any server. Check your internet/VPN connection or try opening in Chrome.');
+      // --- 1. Init WebGL (Zero external dependencies) ---
+      const canvas = document.getElementById('glcanvas');
+      const gl = canvas.getContext('webgl', { antialias: true }) || canvas.getContext('experimental-webgl');
+      if (!gl) {
+        showError('WebGL is not available in this browser. Try opening this link directly in Chrome or Safari.');
         return;
       }
-      const s = document.createElement('script');
-      s.src = THREE_CDNS[idx];
-      s.onload = () => {
-        if (window.THREE) {
-          try {
-            startGame();
-          } catch (err) {
-            showError('Game startup error: ' + err.message);
-          }
-        } else {
-          loadThree(idx + 1);
+
+      const vsSrc = `
+        attribute vec3 aPos;
+        attribute vec3 aNorm;
+        attribute vec3 aCol;
+        uniform mat4 uVP;
+        uniform mat4 uModel;
+        uniform vec3 uCamPos;
+        varying vec3 vNorm;
+        varying vec3 vCol;
+        varying float vDist;
+        void main() {
+          vec4 wp = uModel * vec4(aPos, 1.0);
+          vNorm = normalize(mat3(uModel) * aNorm);
+          vCol = aCol;
+          vDist = length(uCamPos - wp.xyz);
+          gl_Position = uVP * wp;
         }
-      };
-      s.onerror = () => loadThree(idx + 1);
-      document.head.appendChild(s);
-    }
+      `;
+      const fsSrc = `
+        precision mediump float;
+        varying vec3 vNorm;
+        varying vec3 vCol;
+        varying float vDist;
+        void main() {
+          vec3 n = normalize(vNorm);
+          vec3 sunDir = normalize(vec3(0.45, 0.82, 0.35));
+          float diff = max(dot(n, sunDir), 0.0);
+          vec3 hemi = mix(vec3(0.40, 0.50, 0.48), vec3(0.72, 0.82, 0.90), n.y * 0.5 + 0.5);
+          vec3 lit = vCol * (hemi * 0.72 + vec3(1.0, 0.97, 0.90) * diff * 0.65);
+          float fog = clamp(1.0 - exp(-vDist * 0.00050), 0.0, 0.92);
+          vec3 sky = vec3(0.529, 0.808, 0.980);
+          gl_FragColor = vec4(mix(lit, sky, fog), 1.0);
+        }
+      `;
 
-    function startGame() {
-      bannerEl.textContent = 'Slide Throttle UP to take off!';
+      function compile(type, src) {
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          throw new Error(gl.getShaderInfoLog(s));
+        }
+        return s;
+      }
 
-      // --- Scene & Renderer ---
-      const scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x87cefa);
-      scene.fog = new THREE.FogExp2(0x87cefa, 0.00055);
-
-      const getW = () => Math.max(window.innerWidth || document.documentElement.clientWidth, 1);
-      const getH = () => Math.max(window.innerHeight || document.documentElement.clientHeight, 1);
-
-      const camera = new THREE.PerspectiveCamera(65, getW() / getH(), 0.2, 3200);
-
-      let renderer;
+      let prog;
       try {
-        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-      } catch (e1) {
-        renderer = new THREE.WebGLRenderer({ antialias: false });
-      }
-      renderer.setSize(getW(), getH());
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      document.body.appendChild(renderer.domElement);
-
-      // --- Lights ---
-      const hemiLight = new THREE.HemisphereLight(0xdff4ff, 0x3b7a57, 0.9);
-      scene.add(hemiLight);
-      const sunLight = new THREE.DirectionalLight(0xfff6e0, 1.0);
-      sunLight.position.set(220, 380, 140);
-      scene.add(sunLight);
-
-      // --- Ocean ---
-      const ocean = new THREE.Mesh(
-        new THREE.PlaneGeometry(8000, 8000),
-        new THREE.MeshLambertMaterial({ color: 0x1d8cf8 })
-      );
-      ocean.rotation.x = -Math.PI / 2;
-      scene.add(ocean);
-
-      // --- Main Runway Island ---
-      const RUNWAY_Y = 2.0;
-      const beach = new THREE.Mesh(
-        new THREE.BoxGeometry(132, 2.2, 344),
-        new THREE.MeshLambertMaterial({ color: 0xf4d08b })
-      );
-      scene.add(beach);
-
-      const grass = new THREE.Mesh(
-        new THREE.BoxGeometry(114, 4.0, 324),
-        new THREE.MeshLambertMaterial({ color: 0x4ade80 })
-      );
-      scene.add(grass);
-
-      const runway = new THREE.Mesh(
-        new THREE.BoxGeometry(24, 0.14, 276),
-        new THREE.MeshLambertMaterial({ color: 0x334155 })
-      );
-      runway.position.set(0, RUNWAY_Y + 0.02, 0);
-      scene.add(runway);
-
-      const stripeMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      for (let z = -124; z <= 124; z += 16) {
-        const dash = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.18, 7), stripeMat);
-        dash.position.set(0, RUNWAY_Y + 0.04, z);
-        scene.add(dash);
-      }
-
-      // Small Hangar next to runway
-      const hangarGroup = new THREE.Group();
-      const hangarBody = new THREE.Mesh(
-        new THREE.BoxGeometry(20, 10, 28),
-        new THREE.MeshLambertMaterial({ color: 0xe2e8f0 })
-      );
-      hangarBody.position.y = 5;
-      hangarGroup.add(hangarBody);
-      const hangarRoof = new THREE.Mesh(
-        new THREE.CylinderGeometry(10.5, 10.5, 28, 10, 1, false, 0, Math.PI),
-        new THREE.MeshLambertMaterial({ color: 0xef4444, flatShading: true })
-      );
-      hangarRoof.rotation.z = Math.PI / 2;
-      hangarRoof.rotation.y = Math.PI / 2;
-      hangarRoof.position.y = 10;
-      hangarGroup.add(hangarRoof);
-      hangarGroup.position.set(-34, RUNWAY_Y, 70);
-      scene.add(hangarGroup);
-
-      // --- Trees ---
-      const trunkMat = new THREE.MeshLambertMaterial({ color: 0x7c4a2d });
-      const leafMat = new THREE.MeshLambertMaterial({ color: 0x16a34a, flatShading: true });
-      function addTree(x, y, z, scale = 1) {
-        const g = new THREE.Group();
-        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.65, 3, 5), trunkMat);
-        trunk.position.y = 1.5;
-        const leaves1 = new THREE.Mesh(new THREE.ConeGeometry(2.6, 5.5, 6), leafMat);
-        leaves1.position.y = 5;
-        const leaves2 = new THREE.Mesh(new THREE.ConeGeometry(1.9, 4.2, 6), leafMat);
-        leaves2.position.y = 7.6;
-        g.add(trunk, leaves1, leaves2);
-        g.position.set(x, y, z);
-        g.scale.setScalar(scale);
-        scene.add(g);
-      }
-
-      for (let i = 0; i < 24; i++) {
-        const side = i % 2 === 0 ? 1 : -1;
-        const x = side * (26 + Math.random() * 26);
-        const z = -140 + Math.random() * 280;
-        if (x < -18 && z > 45 && z < 95) continue;
-        addTree(x, RUNWAY_Y, z, 0.9 + Math.random() * 0.6);
-      }
-
-      // --- Surrounding Islands & Mountains ---
-      const islands = [
-        { x: -340, z: -420, r: 120, peakH: 95 },
-        { x: 380, z: -360, r: 140, peakH: 125 },
-        { x: 40, z: -760, r: 170, peakH: 160 },
-        { x: -560, z: 120, r: 130, peakH: 85 },
-        { x: 540, z: 220, r: 115, peakH: 75 },
-        { x: -240, z: 580, r: 150, peakH: 110 },
-        { x: 340, z: 620, r: 135, peakH: 90 },
-        { x: -720, z: -780, r: 190, peakH: 185 },
-        { x: 760, z: -720, r: 165, peakH: 150 },
-        { x: 0, z: -1250, r: 220, peakH: 210 }
-      ];
-
-      const sandMat = new THREE.MeshLambertMaterial({ color: 0xf4d08b, flatShading: true });
-      const islGrassMat = new THREE.MeshLambertMaterial({ color: 0x34d399, flatShading: true });
-      const rockMat = new THREE.MeshLambertMaterial({ color: 0x64748b, flatShading: true });
-      const snowMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc, flatShading: true });
-
-      islands.forEach((isl) => {
-        const base = new THREE.Mesh(new THREE.CylinderGeometry(isl.r * 0.85, isl.r, 8, 9), sandMat);
-        base.position.set(isl.x, 1, isl.z);
-        scene.add(base);
-
-        const turf = new THREE.Mesh(new THREE.CylinderGeometry(isl.r * 0.72, isl.r * 0.84, 7, 9), islGrassMat);
-        turf.position.set(isl.x, 6, isl.z);
-        scene.add(turf);
-
-        const mtn = new THREE.Mesh(new THREE.ConeGeometry(isl.r * 0.56, isl.peakH, 7), rockMat);
-        mtn.position.set(isl.x, 8 + isl.peakH / 2, isl.z);
-        scene.add(mtn);
-
-        if (isl.peakH > 100) {
-          const capH = isl.peakH * 0.34;
-          const cap = new THREE.Mesh(new THREE.ConeGeometry(isl.r * 0.56 * 0.35, capH, 7), snowMat);
-          cap.position.set(isl.x, 8 + isl.peakH - capH / 2 + 0.5, isl.z);
-          scene.add(cap);
+        prog = gl.createProgram();
+        gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          throw new Error(gl.getProgramInfoLog(prog));
         }
-
-        for (let t = 0; t < 7; t++) {
-          const a = (t / 7) * Math.PI * 2 + Math.random() * 0.5;
-          const dist = isl.r * (0.58 + Math.random() * 0.14);
-          addTree(isl.x + Math.cos(a) * dist, 9, isl.z + Math.sin(a) * dist, 1.3 + Math.random() * 0.7);
-        }
-      });
-
-      // --- Fluffy Clouds ---
-      const cloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true });
-      for (let i = 0; i < 45; i++) {
-        const c = new THREE.Group();
-        const puffs = 3 + Math.floor(Math.random() * 3);
-        for (let p = 0; p < puffs; p++) {
-          const puff = new THREE.Mesh(new THREE.DodecahedronGeometry(10 + Math.random() * 9, 0), cloudMat);
-          puff.position.set((p - puffs / 2) * 12, Math.random() * 5, (Math.random() - 0.5) * 10);
-          puff.scale.y = 0.65;
-          c.add(puff);
-        }
-        c.position.set((Math.random() - 0.5) * 2600, 125 + Math.random() * 140, (Math.random() - 0.5) * 2600);
-        scene.add(c);
+      } catch (e) {
+        showError(e.message);
+        return;
       }
 
-      // --- Starter Plane (faces -Z) ---
-      const plane = new THREE.Group();
-      const bodyMat = new THREE.MeshLambertMaterial({ color: 0xf8fafc, flatShading: true });
-      const accentMat = new THREE.MeshLambertMaterial({ color: 0xef4444, flatShading: true });
-      const glassMat = new THREE.MeshLambertMaterial({ color: 0x38bdf8, flatShading: true });
-      const darkMat = new THREE.MeshLambertMaterial({ color: 0x1e293b, flatShading: true });
+      gl.useProgram(prog);
+      gl.enable(gl.DEPTH_TEST);
+      gl.clearColor(0.529, 0.808, 0.980, 1.0);
 
-      plane.add(new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.4, 6.2), bodyMat));
+      const locPos = gl.getAttribLocation(prog, 'aPos');
+      const locNorm = gl.getAttribLocation(prog, 'aNorm');
+      const locCol = gl.getAttribLocation(prog, 'aCol');
+      const uVP = gl.getUniformLocation(prog, 'uVP');
+      const uModel = gl.getUniformLocation(prog, 'uModel');
+      const uCamPos = gl.getUniformLocation(prog, 'uCamPos');
 
-      const nose = new THREE.Mesh(new THREE.ConeGeometry(0.95, 1.8, 6), accentMat);
-      nose.rotation.x = -Math.PI / 2;
-      nose.position.set(0, 0, -4.0);
-      plane.add(nose);
-
-      const canopy = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.75, 2.2), glassMat);
-      canopy.position.set(0, 0.9, -0.5);
-      plane.add(canopy);
-
-      const wing = new THREE.Mesh(new THREE.BoxGeometry(10.8, 0.22, 1.9), bodyMat);
-      wing.position.set(0, 0.1, -0.4);
-      plane.add(wing);
-
-      const tipL = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.25, 1.92), accentMat);
-      tipL.position.set(-5.0, 0.1, -0.4);
-      const tipR = tipL.clone();
-      tipR.position.x = 5.0;
-      plane.add(tipL, tipR);
-
-      const hTail = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.18, 1.1), accentMat);
-      hTail.position.set(0, 0.25, 2.7);
-      plane.add(hTail);
-
-      const vTail = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.9, 1.4), accentMat);
-      vTail.position.set(0, 1.25, 2.6);
-      plane.add(vTail);
-
-      const propGroup = new THREE.Group();
-      propGroup.add(
-        new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.24, 0.08), darkMat),
-        new THREE.Mesh(new THREE.BoxGeometry(0.24, 2.8, 0.08), darkMat)
-      );
-      propGroup.position.set(0, 0, -4.95);
-      plane.add(propGroup);
-
-      const wheelGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.25, 10);
-      wheelGeo.rotateZ(Math.PI / 2);
-      const wheelL = new THREE.Mesh(wheelGeo, darkMat);
-      wheelL.position.set(-1.3, -1.05, -0.8);
-      const wheelR = wheelL.clone();
-      wheelR.position.x = 1.3;
-      const wheelTail = wheelL.clone();
-      wheelTail.scale.setScalar(0.65);
-      wheelTail.position.set(0, -0.9, 2.4);
-      plane.add(wheelL, wheelR, wheelTail);
-
-      scene.add(plane);
-
-      // --- Terrain Height ---
-      function getTerrainHeight(x, z) {
-        if (Math.abs(x) <= 57 && Math.abs(z) <= 162) return RUNWAY_Y;
-        if (Math.abs(x) <= 66 && Math.abs(z) <= 172) return 1.1;
-        let h = 0;
-        for (const isl of islands) {
-          const d = Math.hypot(x - isl.x, z - isl.z);
-          if (d < isl.r) {
-            let ih = 5;
-            if (d < isl.r * 0.8) ih = 9.5;
-            if (d < isl.r * 0.56) {
-              const peak = 8 + isl.peakH * (1 - d / (isl.r * 0.56));
-              ih = Math.max(ih, peak);
-            }
-            if (ih > h) h = ih;
+      // --- 2. Tiny 3D Math Helpers ---
+      function hexToRGB(hex) {
+        return [((hex >> 16) & 255) / 255, ((hex >> 8) & 255) / 255, (hex & 255) / 255];
+      }
+      function mat4Ident() {
+        const m = new Float32Array(16);
+        m[0] = m[5] = m[10] = m[15] = 1;
+        return m;
+      }
+      function mat4Mul(a, b, out = new Float32Array(16)) {
+        for (let j = 0; j < 4; j++) {
+          const b0 = b[j * 4], b1 = b[j * 4 + 1], b2 = b[j * 4 + 2], b3 = b[j * 4 + 3];
+          for (let i = 0; i < 4; i++) {
+            out[j * 4 + i] = a[i] * b0 + a[4 + i] * b1 + a[8 + i] * b2 + a[12 + i] * b3;
           }
         }
-        return h;
+        return out;
+      }
+      function mat4Perspective(fovDeg, aspect, near, far) {
+        const f = 1 / Math.tan((fovDeg * Math.PI) / 360);
+        const nf = 1 / (near - far);
+        const m = new Float32Array(16);
+        m[0] = f / aspect;
+        m[5] = f;
+        m[10] = (far + near) * nf;
+        m[11] = -1;
+        m[14] = 2 * far * near * nf;
+        return m;
+      }
+      function mat4LookAt(eye, target) {
+        let zx = eye.x - target.x, zy = eye.y - target.y, zz = eye.z - target.z;
+        let zl = Math.hypot(zx, zy, zz) || 1;
+        zx /= zl; zy /= zl; zz /= zl;
+        let xx = zz, xy = 0, xz = -zx; // cross((0,1,0), z)
+        let xl = Math.hypot(xx, xy, xz);
+        if (xl < 0.0001) { xx = 1; xy = 0; xz = 0; } else { xx /= xl; xy /= xl; xz /= xl; }
+        const yx = zy * xz - zz * xy;
+        const yy = zz * xx - zx * xz;
+        const yz = zx * xy - zy * xx;
+        const m = new Float32Array(16);
+        m[0] = xx; m[1] = yx; m[2] = zx; m[3] = 0;
+        m[4] = xy; m[5] = yy; m[6] = zy; m[7] = 0;
+        m[8] = xz; m[9] = yz; m[10] = zz; m[11] = 0;
+        m[12] = -(xx * eye.x + xy * eye.y + xz * eye.z);
+        m[13] = -(yx * eye.x + yy * eye.y + yz * eye.z);
+        m[14] = -(zx * eye.x + zy * eye.y + zz * eye.z);
+        m[15] = 1;
+        return m;
+      }
+      function quatAxisAngle(ax, ay, az, angle) {
+        const s = Math.sin(angle * 0.5);
+        return { x: ax * s, y: ay * s, z: az * s, w: Math.cos(angle * 0.5) };
+      }
+      function quatMul(a, b) {
+        return {
+          x: a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
+          y: a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
+          z: a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
+          w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z
+        };
+      }
+      function quatNorm(q) {
+        const l = Math.hypot(q.x, q.y, q.z, q.w) || 1;
+        q.x /= l; q.y /= l; q.z /= l; q.w /= l;
+        return q;
+      }
+      function applyQuat(vx, vy, vz, q) {
+        const tx = 2 * (q.y * vz - q.z * vy);
+        const ty = 2 * (q.z * vx - q.x * vz);
+        const tz = 2 * (q.x * vy - q.y * vx);
+        return {
+          x: vx + q.w * tx + (q.y * tz - q.z * ty),
+          y: vy + q.w * ty + (q.z * tx - q.x * tz),
+          z: vz + q.w * tz + (q.x * ty - q.y * tx)
+        };
+      }
+      function mat4FromQuatPos(q, p) {
+        const x2 = q.x + q.x, y2 = q.y + q.y, z2 = q.z + q.z;
+        const xx = q.x * x2, xy = q.x * y2, xz = q.x * z2;
+        const yy = q.y * y2, yz = q.y * z2, zz = q.z * z2;
+        const wx = q.w * x2, wy = q.w * y2, wz = q.w * z2;
+        const m = new Float32Array(16);
+        m[0] = 1 - (yy + zz); m[1] = xy + wz; m[2] = xz - wy; m[3] = 0;
+        m[4] = xy - wz; m[5] = 1 - (xx + zz); m[6] = yz + wx; m[7] = 0;
+        m[8] = xz + wy; m[9] = yz - wx; m[10] = 1 - (xx + yy); m[11] = 0;
+        m[12] = p.x; m[13] = p.y; m[14] = p.z; m[15] = 1;
+        return m;
       }
 
-      // --- Flight State ---
-      const WHEEL_H = 1.35;
-      let speed = 0;
-      let throttle = 0;
-      let onGround = true;
-      let crashed = false;
-      let invertPitch = true;
-
-      const spdEl = document.getElementById('spd');
-      const altEl = document.getElementById('alt');
-      const thrEl = document.getElementById('thr');
-      const stallEl = document.getElementById('stall-warn');
-      const crashScreen = document.getElementById('crash-screen');
-      const crashReason = document.getElementById('crash-reason');
-      const thrFill = document.getElementById('thr-fill');
-
-      function resetPlane() {
-        plane.position.set(0, RUNWAY_Y + WHEEL_H, 110);
-        plane.quaternion.identity();
-        speed = 0;
-        throttle = 0;
-        onGround = true;
-        crashed = false;
-        thrFill.style.height = '0%';
-        crashScreen.style.display = 'none';
-        stallEl.style.display = 'none';
-        bannerEl.style.opacity = '1';
-        camera.position.set(0, RUNWAY_Y + 6, 128);
+      // --- 3. Low-Poly Mesh Builder ---
+      function createBuilder() {
+        const data = [];
+        function addTri(a, b, c, rgb) {
+          const e1x = b[0] - a[0], e1y = b[1] - a[1], e1z = b[2] - a[2];
+          const e2x = c[0] - a[0], e2y = c[1] - a[1], e2z = c[2] - a[2];
+          let nx = e1y * e2z - e1z * e2y;
+          let ny = e1z * e2x - e1x * e2z;
+          let nz = e1x * e2y - e1y * e2x;
+          const nl = Math.hypot(nx, ny, nz) || 1;
+          nx /= nl; ny /= nl; nz /= nl;
+          data.push(
+            a[0], a[1], a[2], nx, ny, nz, rgb[0], rgb[1], rgb[2],
+            b[0], b[1], b[2], nx, ny, nz, rgb[0], rgb[1], rgb[2],
+            c[0], c[1], c[2], nx, ny, nz, rgb[0], rgb[1], rgb[2]
+          );
+        }
+        function addQuad(a, b, c, d, rgb) {
+          addTri(a, b, c, rgb);
+          addTri(a, c, d, rgb);
+        }
+        function addBox(cx, cy, cz, w, h, d, hex) {
+          const rgb = hexToRGB(hex);
+          const x0 = cx - w / 2, x1 = cx + w / 2;
+          const y0 = cy - h / 2, y1 = cy + h / 2;
+          const z0 = cz - d / 2, z1 = cz + d / 2;
+          addQuad([x0, y1, z1], [x1, y1, z1], [x1, y1, z0], [x0, y1, z0], rgb); // +Y
+          addQuad([x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], rgb); // -Y
+          addQuad([x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1], rgb); // +Z
+          addQuad([x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0], rgb); // -Z
+          addQuad([x1, y0, z1], [x1, y0, z0], [x1, y1, z0], [x1, y1, z1], rgb); // +X
+          addQuad([x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0], rgb); // -X
+        }
+        function addFrustum(cx, y0, cz, rBot, rTop, h, segs, hex) {
+          const rgb = hexToRGB(hex);
+          const y1 = y0 + h;
+          for (let i = 0; i < segs; i++) {
+            const a0 = (i / segs) * Math.PI * 2;
+            const a1 = ((i + 1) / segs) * Math.PI * 2;
+            const c0 = Math.cos(a0), s0 = Math.sin(a0);
+            const c1 = Math.cos(a1), s1 = Math.sin(a1);
+            const b0 = [cx + rBot * c0, y0, cz + rBot * s0];
+            const b1 = [cx + rBot * c1, y0, cz + rBot * s1];
+            const t0 = [cx + rTop * c0, y1, cz + rTop * s0];
+            const t1 = [cx + rTop * c1, y1, cz + rTop * s1];
+            if (rTop > 0.001) {
+              addQuad(b1, b0, t0, t1, rgb);
+              addTri([cx, y1, cz], t1, t0, rgb);
+            } else {
+              addTri(b1, b0, [cx, y1, cz], rgb);
+            }
+            if (rBot > 0.001) {
+              addTri([cx, y0, cz], b0, b1, rgb);
+            }
+          }
+        }
+        function addNoseCone(cx, cy, czBase, radius, len, segs, hex) {
+          const rgb = hexToRGB(hex);
+          const tip = [cx, cy, czBase - len];
+          const baseC = [cx, cy, czBase];
+          for (let i = 0; i < segs; i++) {
+            const a0 = (i / segs) * Math.PI * 2;
+            const a1 = ((i + 1) / segs) * Math.PI * 2;
+            const p0 = [cx + radius * Math.cos(a0), cy + radius * Math.sin(a0), czBase];
+            const p1 = [cx + radius * Math.cos(a1), cy + radius * Math.sin(a1), czBase];
+            addTri(p0, p1, tip, rgb);
+            addTri(baseC, p1, p0, rgb);
+          }
+        }
+        function addWheel(cx, cy, cz, r, width, segs, hex) {
+          const rgb = hexToRGB(hex);
+          const xL = cx - width / 2, xR = cx + width / 2;
+          for (let i = 0; i < segs; i++) {
+            const a0 = (i / segs) * Math.PI * 2;
+            const a1 = ((i + 1) / segs) * Math.PI * 2;
+            const y0 = cy + r * Math.cos(a0), z0 = cz + r * Math.sin(a0);
+            const y1 = cy + r * Math.cos(a1), z1 = cz + r * Math.sin(a1);
+            addQuad([xL, y0, z0], [xR, y0, z0], [xR, y1, z1], [xL, y1, z1], rgb);
+            addTri([xR, cy, cz], [xR, y1, z1], [xR, y0, z0], rgb);
+            addTri([xL, cy, cz], [xL, y0, z0], [xL, y1, z1], rgb);
+          }
+        }
+        function addOcta(cx, cy, cz, rx, ry, rz, hex) {
+          const rgb = hexToRGB(hex);
+          const top = [cx, cy + ry, cz], bot = [cx, cy - ry, cz];
+          const p0 = [cx + rx, cy, cz], p1 = [cx, cy, cz - rz], p2 = [cx - rx, cy, cz], p3 = [cx, cy, cz + rz];
+          addTri(p0, p1, top, rgb); addTri(p1, p2, top, rgb); addTri(p2, p3, top, rgb); addTri(p3, p0, top, rgb);
+          addTri(p1, p0, bot, rgb); addTri(p2, p1, bot, rgb); addTri(p3, p2, bot, rgb); addTri(p0, p3, bot, rgb);
+        }
+        function build() {
+          const arr = new Float32Array(data);
+          const buf = gl.createBuffer();
+          gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+          gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+          return { buf, count: data.length / 9 };
+        }
+        return { addTri, addQuad, addBox, addFrustum, addNoseCone, addWheel, addOcta, build };
       }
 
-      function triggerCrash(msg) {
-        crashed = true;
-        speed = 0;
-        crashReason.textContent = msg;
-        crashScreen.style.display = 'flex';
-        stallEl.style.display = 'none';
+      function drawMesh(mesh, modelMat) {
+        gl.uniformMatrix4fv(uModel, false, modelMat);
+        gl.bindBuffer(gl.ARRAY_BUFFER, mesh.buf);
+        gl.enableVertexAttribArray(locPos);
+        gl.vertexAttribPointer(locPos, 3, gl.FLOAT, false, 36, 0);
+        gl.enableVertexAttribArray(locNorm);
+        gl.vertexAttribPointer(locNorm, 3, gl.FLOAT, false, 36, 12);
+        gl.enableVertexAttribArray(locCol);
+        gl.vertexAttribPointer(locCol, 3, gl.FLOAT, false, 36, 24);
+        gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
       }
 
-      // --- Inputs ---
-      const keys = {};
-      window.addEventListener('keydown', (e) => {
-        keys[e.code] = true;
-        if (e.code === 'KeyR') resetPlane();
-      });
-      window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+      // --- 4. Build the Low-Poly World ---
+      const RUNWAY_Y = 2.0;
+      const worldB = createBuilder();
 
-      document.getElementById('reset-btn').addEventListener('click', resetPlane);
-      document.getElementById('crash-reset').addEventListener('click', resetPlane);
+      // Ocean
+      const oceanRGB = hexToRGB(0x1d8cf8);
+      worldB.addQuad([-4000, 0, 4000], [4000, 0, 4000], [4000, 0, -4000], [-4000, 0, -4000], oceanRGB);
 
-      const invertBtn = document.getElementById('invert-btn');
-      invertBtn.addEventListener('click', () => {
-        invertPitch = !invertPitch;
-        invertBtn.textContent = invertPitch ? 'Pitch: Flight' : 'Pitch: Arcade';
-      });
+      // Main Runway Island
+      worldB.addBox(0, 0.55, 0, 134, 1.1, 344, 0xf4d08b); // Beach
+      worldB.addBox(0, 1.0, 0, 114, 2.0, 324, 0x4ade80);  // Grass top at y = 2.0
+      worldB.addBox(0, RUNWAY_Y + 0.08, 0, 24, 0.16, 276, 0x334155); // Asphalt
+      for (let z = -124; z <= 124; z += 16) {
+        worldB.addBox(0, RUNWAY_Y + 0.19, z, 1.0, 0.08, 7.2, 0xffffff); // Dashes
+      }
+      // Threshold markings at runway ends
+      for (let x = -8; x <= 8; x += 4) {
+        worldB.addBox(x, RUNWAY_Y + 0.19, 130, 1.6, 0.08, 9, 0xffffff);
+        worldB.addBox(x, RUNWAY_Y + 0.19, -130, 1.6, 0.08, 9, 0xffffff);
+      }
 
-      const joyZone = document.getElementById('joy-zone');
-      const joyKnob = document.getElementById('joy-knob');
-      let joyPtr = null, joyX = 0, joyY = 0;
+      // Hangar next to runway
+      const hx = -34, hz = 70;
+      worldB.addBox(hx, RUNWAY_Y + 5, hz, 20, 10, 28, 0xe2e8f0);
+      worldB.addBox(hx + 10.1, RUNWAY_Y + 3.8, hz, 0.4, 7.6, 16, 0x1e293b); // Door
+      // Red sloped roof
+      const roofRGB = hexToRGB(0xef4444);
+      const rY0 = RUNWAY_Y + 10, rY1 = RUNWAY_Y + 15.5;
+      worldB.addQuad([hx - 11, rY0, hz + 14.5], [hx, rY1, hz + 14.5], [hx, rY1, hz - 14.5], [hx - 11, rY0, hz - 14.5], roofRGB);
+      worldB.addQuad([hx, rY1, hz + 14.5], [hx + 11, rY0, hz + 14.5], [hx + 11, rY0, hz - 14.5], [hx, rY1, hz - 14.5], roofRGB);
+      worldB.addTri([hx - 11, rY0, hz + 14.5], [hx + 11, rY0, hz + 14.5], [hx, rY1, hz + 14.5], roofRGB);
+      worldB.addTri([hx + 11, rY0, hz - 14.5], [hx - 11, rY0, hz - 14.5], [hx, rY1, hz - 14.5], roofRGB);
 
-      function updateJoy(e) {
-        const rect = joyZone.getBoundingClientRect();
-        const maxR = rect.width * 0.36;
-        let dx = e.clientX - (rect.left + rect.width / 2);
-        let dy = e.clientY - (rect.top + rect.height / 2);
-        const dist = Math.hypot(dx, dy);
-        if (dist > maxR) { dx = (dx / dist) * maxR; dy = (dy /
+      function addTree(x, y, z, s = 1) {
+        worldB.addFru
